@@ -29,7 +29,7 @@ publishToCentralPortal:
   stage: deploy
   script:
     - apk update && apk fetch gnupg && apk add gnupg
-    - gpg -v --batch --passphrase $GPG_PRIVATE_KEY_PASSWORD --import $GPG_PRIVATE_KEY
+    - gpg --pinentry-mode loopback -v --batch --passphrase $GPG_PRIVATE_KEY_PASSWORD --import $GPG_PRIVATE_KEY
     - gpg --list-keys
     - ./gradlew publishToCentralPortal
   artifacts:
