@@ -51,6 +51,11 @@ centralPortal {
                 organizationUrl = "https://www.ziva-it.nl"
             }
         }
+        scm {
+            connection = "scm:git://https://pivate-repo.com/private-repo.git"
+            developerConnection = "scm:git://https://pivate-repo.com/private-repo.git"
+            url = "https://www.ziva-it.nl"
+        }
     }
 }
 
