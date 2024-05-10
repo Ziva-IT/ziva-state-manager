@@ -35,5 +35,5 @@ publishToCentralPortal:
     expire_in: 1 week
   only:
     - main
-  manual: true
+  when: manual
 
