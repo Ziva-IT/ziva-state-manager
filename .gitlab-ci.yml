@@ -28,6 +28,7 @@ build:
 publishToCentralPortal:
   stage: deploy
   script:
+    - gpg -v --batch --passphrase $GPG_PRIVATE_KEY_PASSWORD --import $GPG_PRIVATE_KEY
     - ./gradlew publishToCentralPortal
   artifacts:
     paths:
