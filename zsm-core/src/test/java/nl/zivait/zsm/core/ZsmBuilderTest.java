@@ -1,8 +1,11 @@
 package nl.zivait.zsm.core;
 
+import org.assertj.core.util.Sets;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,6 +19,7 @@ class ZsmBuilderTest {
         zsm = new ZsmBuilder<>();
         zsm.addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING);
         zsm.addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED);
+        zsm.addTransition("concept", Sets.set(ZsmTestOrderStatus.PENDING, ZsmTestOrderStatus.CANCELLED), ZsmTestOrderStatus.CONCEPT);
     }
 
     @Test
@@ -33,6 +37,24 @@ class ZsmBuilderTest {
         order.setStatus(ZsmTestOrderStatus.PENDING);
 
         boolean assign = zsm.can(order, "prepare");
+        assertThat(assign).isFalse();
+    }
+
+    @Test
+    void shouldAllowAction() {
+        List possibleActions = zsm.getActions(ZsmTestOrderStatus.CONCEPT);
+
+        boolean assign = possibleActions.contains("prepare");
+
+        assertThat(assign).isTrue();
+    }
+
+    @Test
+    void shouldNotAllowAction() {
+        List possibleActions = zsm.getActions(ZsmTestOrderStatus.PENDING);
+
+        boolean assign = possibleActions.contains("prepare");
+
         assertThat(assign).isFalse();
     }
 

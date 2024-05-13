@@ -21,11 +21,15 @@ public class ZsmBuilder<V extends ZsmPlaceSupport<S>, S> {
         return this;
     }
 
-    public Set getTransitions(String name) {
-        if(!transitionMap.containsKey(name)) {
-            throw new ZsmInvalidTransitionException("Could not find transition: " + name);
-        }
-        return this.transitionMap.get(name).getFromPlaces();
+    public List<String> getActions(S state) {
+        List<String> transitions = new ArrayList<>();
+        this.transitionMap.forEach((key, value) -> {
+            if(value.can(state)) {
+                transitions.add(value.getName());
+            }
+        });
+
+        return transitions;
     }
 
     public ZsmBuilder<V, S> setTransitionBefore(ZsmTransitionBefore<V,S> transitionBefore) {
