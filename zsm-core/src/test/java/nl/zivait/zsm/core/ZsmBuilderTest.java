@@ -5,25 +5,25 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
-import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ZsmBuilderTest {
-    private ZsmBuilder<ZsmTestOrder, ZsmTestOrderStatus> zsm;
+    private Zsm<ZsmTestOrder, ZsmTestOrderStatus> zsm;
 
     @BeforeEach
     void setUp() {
-        zsm = new ZsmBuilder<>();
-        zsm
+        ZsmBuilder<ZsmTestOrder, ZsmTestOrderStatus> zsmBuilder = new ZsmBuilder<>();
+        zsmBuilder = zsmBuilder
                 .addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING)
                 .addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED)
                 .addTransition("concept", Sets.set(
                         ZsmTestOrderStatus.PENDING,
                         ZsmTestOrderStatus.CANCELLED
                 ), ZsmTestOrderStatus.CONCEPT);
+        this.zsm = zsmBuilder.build();
     }
 
     @Test
@@ -46,7 +46,7 @@ class ZsmBuilderTest {
 
     @Test
     void shouldAllowAction() {
-        List possibleActions = zsm.getActions(ZsmTestOrderStatus.CONCEPT);
+        List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.CONCEPT);
 
         boolean assign = possibleActions.contains("prepare");
 
@@ -55,7 +55,7 @@ class ZsmBuilderTest {
 
     @Test
     void shouldNotAllowAction() {
-        List possibleActions = zsm.getActions(ZsmTestOrderStatus.PENDING);
+        List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.PENDING);
 
         boolean assign = possibleActions.contains("prepare");
 
@@ -107,7 +107,7 @@ class ZsmBuilderTest {
         AtomicBoolean beforeTransition = new AtomicBoolean(false);
         zsm.setTransitionBefore((transition, from, to, value) -> {
             assertThat(transition).isNotNull();
-            assertThat(transition.getName()).isEqualTo("prepare");
+            assertThat(transition.getAction()).isEqualTo("prepare");
             assertThat(value).isNotNull();
             assertThat(value).isInstanceOf(ZsmTestOrder.class);
             assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.CONCEPT);
@@ -135,7 +135,7 @@ class ZsmBuilderTest {
         AtomicBoolean afterTransition = new AtomicBoolean(false);
         zsm.setTransitionAfter((transition, from, to, value) -> {
             assertThat(transition).isNotNull();
-            assertThat(transition.getName()).isEqualTo("prepare");
+            assertThat(transition.getAction()).isEqualTo("prepare");
             assertThat(value).isNotNull();
             assertThat(value).isInstanceOf(ZsmTestOrder.class);
             assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
