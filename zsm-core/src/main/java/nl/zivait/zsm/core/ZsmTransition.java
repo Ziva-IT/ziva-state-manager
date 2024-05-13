@@ -20,6 +20,9 @@ public class ZsmTransition<S> {
     public S getToPlace() {
         return toPlace;
     }
+    public Set getFromPlaces() {
+        return fromPlaces;
+    }
 
     public boolean can(S from) {
         return fromPlaces.contains(from);

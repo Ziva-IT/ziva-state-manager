@@ -21,6 +21,13 @@ public class ZsmBuilder<V extends ZsmPlaceSupport<S>, S> {
         return this;
     }
 
+    public Set getTransitions(String name) {
+        if(!transitionMap.containsKey(name)) {
+            throw new ZsmInvalidTransitionException("Could not find transition: " + name);
+        }
+        return this.transitionMap.get(name).getFromPlaces();
+    }
+
     public ZsmBuilder<V, S> setTransitionBefore(ZsmTransitionBefore<V,S> transitionBefore) {
         this.transitionBefore = transitionBefore;
         return this;
