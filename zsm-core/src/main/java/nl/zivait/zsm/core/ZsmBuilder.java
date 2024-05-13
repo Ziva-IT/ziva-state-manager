@@ -22,14 +22,11 @@ public class ZsmBuilder<V extends ZsmPlaceSupport<S>, S> {
     }
 
     public List<String> getActions(S state) {
-        List<String> transitions = new ArrayList<>();
-        this.transitionMap.forEach((key, value) -> {
-            if(value.can(state)) {
-                transitions.add(value.getName());
-            }
-        });
-
-        return transitions;
+        return this.transitionMap.values()
+                .stream()
+                .filter(sZsmTransition -> sZsmTransition.can(state))
+                .map(ZsmTransition::getName)
+                .toList();
     }
 
     public ZsmBuilder<V, S> setTransitionBefore(ZsmTransitionBefore<V,S> transitionBefore) {

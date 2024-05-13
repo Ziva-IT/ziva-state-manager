@@ -17,9 +17,13 @@ class ZsmBuilderTest {
     @BeforeEach
     void setUp() {
         zsm = new ZsmBuilder<>();
-        zsm.addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING);
-        zsm.addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED);
-        zsm.addTransition("concept", Sets.set(ZsmTestOrderStatus.PENDING, ZsmTestOrderStatus.CANCELLED), ZsmTestOrderStatus.CONCEPT);
+        zsm
+                .addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING)
+                .addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED)
+                .addTransition("concept", Sets.set(
+                        ZsmTestOrderStatus.PENDING,
+                        ZsmTestOrderStatus.CANCELLED
+                ), ZsmTestOrderStatus.CONCEPT);
     }
 
     @Test
