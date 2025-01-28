@@ -13,7 +13,7 @@ public class ZsmTestOrder implements ZsmPlaceSupport<ZsmTestOrderStatus> {
 
     @Override
     public ZsmTestOrderStatus getZsmPlace() {
-        return status;
+        return getStatus();
     }
 
     @Override

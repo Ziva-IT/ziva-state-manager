@@ -55,10 +55,6 @@ publishToCentralPortal:
       -Psigning.gnupg.passphrase=$GPG_PRIVATE_KEY_PASSWORD 
       -PcentralPortal.username=$CENTRAL_PORTAL_USERNAME 
       -PcentralPortal.password=$CENTRAL_PORTAL_PASSWORD
-  artifacts:
-    paths:
-      - zsm-core/build/libs/*
-    expire_in: 1 week
   only:
     - main
   needs:

@@ -7,7 +7,9 @@ import nl.zivait.zsm.core.ZsmTransitionBefore;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.ApplicationEventPublisherAware;
 
-public class ZsmSpringEventsBuilder<V extends ZsmPlaceSupport<S>, S> extends ZsmBuilder implements ApplicationEventPublisherAware {
+public class ZsmSpringEventsBuilder<V extends ZsmPlaceSupport<S>, S>
+        extends ZsmBuilder<V, S> implements ApplicationEventPublisherAware {
+
     private ApplicationEventPublisher applicationEventPublisher;
 
     public ZsmTransitionBefore<V, S> transitionBeforeEvent() {

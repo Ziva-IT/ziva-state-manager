@@ -89,6 +89,8 @@ class ZsmBuilderTest {
         );
 
         assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.CANCELLED);
+        assertThat(thrown).isNotNull();
+        assertThat(thrown.getMessage()).isEqualTo("Invalid transition occurred with action: complete");
     }
 
     @Test
