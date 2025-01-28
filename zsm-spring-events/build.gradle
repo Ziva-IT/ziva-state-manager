@@ -14,7 +14,6 @@ repositories {
 }
 
 dependencies {
-//    implementation "nl.zivait.zsm.zsm-core:${zsmVersion}"
     implementation project(':zsm-core')
     implementation 'org.slf4j:slf4j-api:2.0.13'
 

@@ -2,16 +2,7 @@
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     id 'java-library'
-    id "org.sonarqube" version "6.0.1.5171"
     id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.3"
-}
-
-sonar {
-    properties {
-        property "sonar.projectKey", "ziva-it_java_ziva-state-manager_b59bfdfc-2706-4939-af73-e28c63ef2e7b"
-        property "sonar.projectName", "Ziva State Manager"
-        property "sonar.qualitygate.wait", true
-    }
 }
 
 repositories {
