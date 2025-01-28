@@ -1,0 +1,82 @@
+plugins {
+    id 'java-library'
+    id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.3"
+    id "org.springframework.boot" version "3.1.5"  apply false
+}
+apply plugin: "io.spring.dependency-management"
+
+version = "${zsmVersion}"
+group = 'nl.zivait.zsm'
+description = 'Ziva-IT State Manager'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+//    implementation "nl.zivait.zsm.zsm-core:${zsmVersion}"
+    implementation project(':zsm-core')
+    implementation 'org.slf4j:slf4j-api:2.0.13'
+
+    // Spring Boot dependencies
+    implementation "org.springframework:spring-context"
+
+    // Test libraries
+    testImplementation "org.assertj:assertj-core:3.25.1"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+}
+dependencyManagement {
+    imports {
+        mavenBom org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+    }
+}
+
+signing {
+    useGpgCmd()
+}
+
+centralPortal {
+    name = "zsm-spring-events"
+    pom {
+        url = "https://www.ziva-it.nl"
+        licenses {
+            license {
+                name = "Apache License 2.0"
+                url = "https://opensource.org/license/apache-2-0"
+            }
+        }
+        developers {
+            developer {
+                name = "Martin Diphoorn"
+                email = "martin@ziva-it.nl"
+                organization = "Ziva IT BV"
+                organizationUrl = "https://www.ziva-it.nl"
+            }
+        }
+        scm {
+            connection = "scm:git://https://pivate-repo.com/private-repo.git"
+            developerConnection = "scm:git://https://pivate-repo.com/private-repo.git"
+            url = "https://www.ziva-it.nl"
+        }
+    }
+}
+
+jar {
+    manifest {
+        attributes('Implementation-Title': project.name,
+                'Implementation-Version': project.version)
+    }
+}
+
+// Apply a specific Java toolchain to ease working on different environments.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+tasks.named('test') {
+    // Use JUnit Platform for unit tests.
+    useJUnitPlatform()
+}

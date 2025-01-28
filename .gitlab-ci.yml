@@ -1,5 +1,9 @@
 image: maven:3-eclipse-temurin-17-alpine
 
+variables:
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+  GIT_DEPTH: "0"
+
 stages:
   - build
   - deploy
@@ -25,6 +29,20 @@ build:
   only:
     - main
 
+build-sonar:
+  stage: build
+  cache:
+    policy: pull-push
+    key: "sonar-cache-$CI_COMMIT_REF_SLUG"
+    paths:
+      - "${SONAR_USER_HOME}/cache"
+      - sonar-scanner/
+  script: gradle sonar
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'main'
+
 publishToCentralPortal:
   stage: deploy
   script:
@@ -41,5 +59,7 @@ publishToCentralPortal:
     expire_in: 1 week
   only:
     - main
+  needs:
+    - build
   when: manual
 

@@ -12,7 +12,7 @@ public class ZsmBuilder<V extends ZsmPlaceSupport<S>, S> {
     private final Zsm<V, S> zsm = new Zsm<>();
 
     /**
-     * Add an transaction to the state manager
+     * Add a transaction to the state manager
      * @param action the action of the transition, for example publish
      * @param from the from status, for example CONCEPT
      * @param to the to status, for example PUBLISHED

@@ -11,4 +11,5 @@ plugins {
 }
 
 rootProject.name = 'zsm'
-include('zsm-core')
+include('zsm-core', 'zsm-spring-events')
+
