@@ -30,7 +30,6 @@ build:
     - main
 
 build-sonar:
-  image: gradle:8.2.0-jdk17-jammy
   stage: build
   cache:
     policy: pull-push
@@ -38,7 +37,9 @@ build-sonar:
     paths:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
-  script: gradle sonar
+  script:
+    - ./gradlew build
+    - ./gradlew sonar
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
