@@ -30,6 +30,7 @@ build:
     - main
 
 build-sonar:
+  image: gradle:8.2.0-jdk17-jammy
   stage: build
   cache:
     policy: pull-push
