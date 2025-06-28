@@ -67,7 +67,7 @@ public class Zsm<V extends ZsmPlaceSupport<S>, S> {
      * @return true if it is allowed, else false
      * @since 0.0.3
      */
-    public boolean can(V value, String action) {
+    public boolean can(V value, S action) {
         if (!this.transitionMap.containsKey(action)) {
             LOGGER.error("Could not find transition '{}' for value: {} ", action, value);
             return false;
@@ -81,7 +81,7 @@ public class Zsm<V extends ZsmPlaceSupport<S>, S> {
      * @param action Name of the action
      * @since 0.0.3
      */
-    public synchronized void apply(V value, String action) {
+    public synchronized void apply(V value, S action) {
         if (!can(value, action)) {
             throw new ZsmInvalidTransitionException("Invalid transition occurred with action: " + action);
         }
