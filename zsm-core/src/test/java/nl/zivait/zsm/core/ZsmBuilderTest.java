@@ -1,159 +1,159 @@
 package nl.zivait.zsm.core;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.assertj.core.util.Sets;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 class ZsmBuilderTest {
-    private Zsm<ZsmTestOrder, ZsmTestOrderStatus> zsm;
 
-    @BeforeEach
-    void setUp() {
-        ZsmBuilder<ZsmTestOrder, ZsmTestOrderStatus> zsmBuilder = new ZsmBuilder<>();
-        zsmBuilder = zsmBuilder
-                .addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING)
-                .addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED)
-                .addTransition("concept", Sets.set(
-                        ZsmTestOrderStatus.PENDING,
-                        ZsmTestOrderStatus.CANCELLED
-                ), ZsmTestOrderStatus.CONCEPT);
-        this.zsm = zsmBuilder.build();
-    }
+  private Zsm<ZsmTestOrder, ZsmTestOrderStatus> zsm;
 
-    @Test
-    void shouldAllowTransitionState() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.CONCEPT);
+  @BeforeEach
+  void setUp() {
+    ZsmBuilder<ZsmTestOrder, ZsmTestOrderStatus> zsmBuilder = new ZsmBuilder<>();
+    zsmBuilder = zsmBuilder
+        .addTransition("prepare", ZsmTestOrderStatus.CONCEPT, ZsmTestOrderStatus.PENDING)
+        .addTransition("complete", ZsmTestOrderStatus.IN_PROGRESS, ZsmTestOrderStatus.COMPLETED)
+        .addTransition("concept", Sets.set(
+            ZsmTestOrderStatus.PENDING,
+            ZsmTestOrderStatus.CANCELLED
+        ), ZsmTestOrderStatus.CONCEPT);
+    this.zsm = zsmBuilder.build();
+  }
 
-        boolean assign = zsm.can(order, "prepare");
-        assertThat(assign).isTrue();
-    }
+  @Test
+  void shouldAllowTransitionState() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.CONCEPT);
 
-    @Test
-    void shouldNotAllowTransitionState() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.PENDING);
+    boolean assign = zsm.can(order, "prepare");
+    assertThat(assign).isTrue();
+  }
 
-        boolean assign = zsm.can(order, "prepare");
-        assertThat(assign).isFalse();
-    }
+  @Test
+  void shouldNotAllowTransitionState() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.PENDING);
 
-    @Test
-    void shouldAllowAction() {
-        List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.CONCEPT);
+    boolean assign = zsm.can(order, "prepare");
+    assertThat(assign).isFalse();
+  }
 
-        boolean assign = possibleActions.contains("prepare");
+  @Test
+  void shouldAllowAction() {
+    List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.CONCEPT);
 
-        assertThat(assign).isTrue();
-    }
+    boolean assign = possibleActions.contains("prepare");
 
-    @Test
-    void shouldNotAllowAction() {
-        List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.PENDING);
+    assertThat(assign).isTrue();
+  }
 
-        boolean assign = possibleActions.contains("prepare");
+  @Test
+  void shouldNotAllowAction() {
+    List<String> possibleActions = zsm.getActions(ZsmTestOrderStatus.PENDING);
 
-        assertThat(assign).isFalse();
-    }
+    boolean assign = possibleActions.contains("prepare");
 
-    @Test
-    void shouldUpdateEntityAfterTransition() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.CONCEPT);
+    assertThat(assign).isFalse();
+  }
 
-        boolean assign = zsm.can(order, "prepare");
-        assertThat(assign).isTrue();
+  @Test
+  void shouldUpdateEntityAfterTransition() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.CONCEPT);
 
-        zsm.apply(order, "prepare");
-        assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
-    }
+    boolean assign = zsm.can(order, "prepare");
+    assertThat(assign).isTrue();
 
-    @Test
-    void shouldNotUpdateEntityAfterTransitionWithException() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.CANCELLED);
+    zsm.apply(order, "prepare");
+    assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
+  }
 
-        boolean assign = zsm.can(order, "complete");
-        assertThat(assign).isFalse();
+  @Test
+  void shouldNotUpdateEntityAfterTransitionWithException() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.CANCELLED);
 
-        ZsmInvalidTransitionException thrown = assertThrows(
-                ZsmInvalidTransitionException.class,
-                () -> zsm.apply(order, "complete"),
-                "Expected apply() to throw, but it didn't"
-        );
+    boolean assign = zsm.can(order, "complete");
+    assertThat(assign).isFalse();
 
-        assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.CANCELLED);
-        assertThat(thrown).isNotNull();
-        assertThat(thrown.getMessage()).isEqualTo("Invalid transition occurred with action: complete");
-    }
+    ZsmInvalidTransitionException thrown = assertThrows(
+        ZsmInvalidTransitionException.class,
+        () -> zsm.apply(order, "complete"),
+        "Expected apply() to throw, but it didn't"
+    );
 
-    @Test
-    void shouldNotAllowInvalidTransitionName() {
-        ZsmTestOrder order = new ZsmTestOrder();
+    assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.CANCELLED);
+    assertThat(thrown).isNotNull();
+    assertThat(thrown.getMessage()).isEqualTo("Invalid transition occurred with action: complete");
+  }
 
-        boolean assign = zsm.can(order, "wrong");
-        assertThat(assign).isFalse();
-    }
+  @Test
+  void shouldNotAllowInvalidTransitionName() {
+    ZsmTestOrder order = new ZsmTestOrder();
 
-    @Test
-    void shouldTriggerTransitionBefore() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.CONCEPT);
+    boolean assign = zsm.can(order, "wrong");
+    assertThat(assign).isFalse();
+  }
 
-        AtomicBoolean beforeTransition = new AtomicBoolean(false);
-        zsm.setTransitionBefore((transition, from, to, value) -> {
-            assertThat(transition).isNotNull();
-            assertThat(transition.getAction()).isEqualTo("prepare");
-            assertThat(value).isNotNull();
-            assertThat(value).isInstanceOf(ZsmTestOrder.class);
-            assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.CONCEPT);
-            assertThat(from).isEqualTo(ZsmTestOrderStatus.CONCEPT);
-            assertThat(to).isEqualTo(ZsmTestOrderStatus.PENDING);
+  @Test
+  void shouldTriggerTransitionBefore() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.CONCEPT);
 
-            beforeTransition.set(true);
-        });
+    AtomicBoolean beforeTransition = new AtomicBoolean(false);
+    zsm.setTransitionBefore((transition, from, to, value) -> {
+      assertThat(transition).isNotNull();
+      assertThat(transition.getAction()).isEqualTo("prepare");
+      assertThat(value).isNotNull();
+      assertThat(value).isInstanceOf(ZsmTestOrder.class);
+      assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.CONCEPT);
+      assertThat(from).isEqualTo(ZsmTestOrderStatus.CONCEPT);
+      assertThat(to).isEqualTo(ZsmTestOrderStatus.PENDING);
 
-        boolean assign = zsm.can(order, "prepare");
-        assertThat(assign).isTrue();
+      beforeTransition.set(true);
+    });
 
-        assertThat(beforeTransition.get()).isFalse();
+    boolean assign = zsm.can(order, "prepare");
+    assertThat(assign).isTrue();
 
-        zsm.apply(order, "prepare");
-        assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
-        assertThat(beforeTransition.get()).isTrue();
-    }
+    assertThat(beforeTransition.get()).isFalse();
 
-    @Test
-    void shouldTriggerTransitionAfter() {
-        ZsmTestOrder order = new ZsmTestOrder();
-        order.setStatus(ZsmTestOrderStatus.CONCEPT);
+    zsm.apply(order, "prepare");
+    assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
+    assertThat(beforeTransition.get()).isTrue();
+  }
 
-        AtomicBoolean afterTransition = new AtomicBoolean(false);
-        zsm.setTransitionAfter((transition, from, to, value) -> {
-            assertThat(transition).isNotNull();
-            assertThat(transition.getAction()).isEqualTo("prepare");
-            assertThat(value).isNotNull();
-            assertThat(value).isInstanceOf(ZsmTestOrder.class);
-            assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
-            assertThat(from).isEqualTo(ZsmTestOrderStatus.CONCEPT);
-            assertThat(to).isEqualTo(ZsmTestOrderStatus.PENDING);
+  @Test
+  void shouldTriggerTransitionAfter() {
+    ZsmTestOrder order = new ZsmTestOrder();
+    order.setStatus(ZsmTestOrderStatus.CONCEPT);
 
-            afterTransition.set(true);
-        });
+    AtomicBoolean afterTransition = new AtomicBoolean(false);
+    zsm.setTransitionAfter((transition, from, to, value) -> {
+      assertThat(transition).isNotNull();
+      assertThat(transition.getAction()).isEqualTo("prepare");
+      assertThat(value).isNotNull();
+      assertThat(value).isInstanceOf(ZsmTestOrder.class);
+      assertThat(value.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
+      assertThat(from).isEqualTo(ZsmTestOrderStatus.CONCEPT);
+      assertThat(to).isEqualTo(ZsmTestOrderStatus.PENDING);
 
-        boolean assign = zsm.can(order, "prepare");
-        assertThat(assign).isTrue();
+      afterTransition.set(true);
+    });
 
-        assertThat(afterTransition.get()).isFalse();
+    boolean assign = zsm.can(order, "prepare");
+    assertThat(assign).isTrue();
 
-        zsm.apply(order, "prepare");
-        assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
-        assertThat(afterTransition.get()).isTrue();
-    }
+    assertThat(afterTransition.get()).isFalse();
+
+    zsm.apply(order, "prepare");
+    assertThat(order.getStatus()).isEqualTo(ZsmTestOrderStatus.PENDING);
+    assertThat(afterTransition.get()).isTrue();
+  }
 }

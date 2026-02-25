@@ -1,23 +1,24 @@
 package nl.zivait.zsm.core;
 
-public class ZsmTestOrder implements ZsmPlaceSupport<ZsmTestOrderStatus> {
-    private ZsmTestOrderStatus status;
+class ZsmTestOrder implements ZsmPlaceSupport<ZsmTestOrderStatus> {
 
-    public ZsmTestOrderStatus getStatus() {
-            return status;
-    }
+  private ZsmTestOrderStatus status;
 
-    public void setStatus(ZsmTestOrderStatus status) {
-        this.status = status;
-    }
+  public ZsmTestOrderStatus getStatus() {
+    return status;
+  }
 
-    @Override
-    public ZsmTestOrderStatus getZsmPlace() {
-        return getStatus();
-    }
+  public void setStatus(ZsmTestOrderStatus status) {
+    this.status = status;
+  }
 
-    @Override
-    public void setZsmPlace(ZsmTestOrderStatus newState) {
-        status = newState;
-    }
+  @Override
+  public ZsmTestOrderStatus getZsmPlace() {
+    return getStatus();
+  }
+
+  @Override
+  public void setZsmPlace(ZsmTestOrderStatus newState) {
+    status = newState;
+  }
 }

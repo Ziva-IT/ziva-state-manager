@@ -6,6 +6,7 @@ variables:
 
 stages:
   - build
+  - check
   - deploy
 
 before_script:
@@ -41,6 +42,19 @@ build-sonar:
     - ./gradlew build
     - ./gradlew sonar
   allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'main'
+
+checkstyle:
+  stage: check
+  script:
+    - ./gradlew checkstyleMain
+  artifacts:
+    when: always
+    paths:
+      - "**/build/reports/checkstyle/"
+    expire_in: 1 week
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     - if: $CI_COMMIT_BRANCH == 'main'

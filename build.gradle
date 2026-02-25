@@ -2,6 +2,19 @@ plugins {
     id "org.sonarqube" version "6.0.1.5171"
 }
 
+subprojects {
+    apply plugin: 'checkstyle'
+
+    checkstyle {
+        toolVersion = '10.17.0'
+        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+    }
+
+    afterEvaluate {
+        checkstyleTest.enabled = false
+    }
+}
+
 sonar {
     properties {
         property "sonar.projectKey", "ziva-it_java_ziva-state-manager_b59bfdfc-2706-4939-af73-e28c63ef2e7b"

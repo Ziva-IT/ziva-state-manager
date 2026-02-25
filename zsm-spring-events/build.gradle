@@ -1,7 +1,9 @@
 plugins {
     id 'java-library'
-    id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.3"
-    id "org.springframework.boot" version "3.5.5"  apply false
+    id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.4"
+    id "org.springframework.boot" version "4.0.1"  apply false
+    id 'jacoco'
+    id "org.barfuin.gradle.jacocolog" version "4.0.1"
 }
 apply plugin: "io.spring.dependency-management"
 
@@ -15,7 +17,6 @@ repositories {
 
 dependencies {
     implementation project(':zsm-core')
-    implementation 'org.slf4j:slf4j-api:2.0.13'
 
     // Spring Boot dependencies
     implementation "org.springframework:spring-context"
@@ -78,4 +79,12 @@ java {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }

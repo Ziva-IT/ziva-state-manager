@@ -2,7 +2,9 @@
 plugins {
     // Apply the java-library plugin for API and implementation separation.
     id 'java-library'
-    id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.3"
+    id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.4"
+    id 'jacoco'
+    id "org.barfuin.gradle.jacocolog" version "4.0.1"
 }
 
 repositories {
@@ -70,4 +72,12 @@ java {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }
