@@ -1,5 +1,9 @@
 # Ziva IT State Manager (ZSM)
 
+[![Build](https://github.com/Ziva-IT/ziva-state-manager/actions/workflows/build.yml/badge.svg)](https://github.com/Ziva-IT/ziva-state-manager/actions/workflows/build.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/nl.zivait.zsm/zsm-core)](https://central.sonatype.com/artifact/nl.zivait.zsm/zsm-core)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 A lightweight, framework-independent Java state machine library. No annotations, no classpath scanning — just a builder, named transitions, and two optional hooks.
 
 ## Installation
@@ -93,6 +97,10 @@ public void onAfter(TransitionAfterEvent<Quotation, QuotationStatus> event) {
 ## Documentation
 
 See [docs/zsm.md](docs/zsm.md) for a full example including before/after hooks and the Spring events module.
+
+## Contributing
+
+Issues and pull requests are welcome, see [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md). Report security problems as described in [docs/SECURITY.md](docs/SECURITY.md).
 
 ## License
 

@@ -32,7 +32,7 @@ signing {
 centralPortal {
     name = "zsm-core"
     pom {
-        url = "https://www.ziva-it.nl"
+        url = "https://github.com/Ziva-IT/ziva-state-manager"
         licenses {
             license {
                 name = "Apache License 2.0"
@@ -48,9 +48,9 @@ centralPortal {
             }
         }
         scm {
-            connection = "scm:git://https://pivate-repo.com/private-repo.git"
-            developerConnection = "scm:git://https://pivate-repo.com/private-repo.git"
-            url = "https://www.ziva-it.nl"
+            connection = "scm:git:https://github.com/Ziva-IT/ziva-state-manager.git"
+            developerConnection = "scm:git:ssh://git@github.com/Ziva-IT/ziva-state-manager.git"
+            url = "https://github.com/Ziva-IT/ziva-state-manager"
         }
     }
 }
