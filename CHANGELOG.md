@@ -6,6 +6,9 @@ Release notes per version, newest first. Both modules (`zsm-core` and `zsm-sprin
 
 ## 0.1.1 — 2026-12-08
 
+### Core
+- `zsm-core` depends on slf4j-api 2.0.20.
+
 ### Spring events
 - `zsm-spring-events` is built against Spring Boot 4.2.0 (Spring Framework 7.1.0).
 

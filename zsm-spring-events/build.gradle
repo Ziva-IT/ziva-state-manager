@@ -22,10 +22,10 @@ dependencies {
     implementation "org.springframework:spring-context"
 
     // Test libraries
-    testImplementation "org.assertj:assertj-core:3.25.1"
-    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
-    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:${junitPlatformVersion}"
+    testImplementation "org.assertj:assertj-core:3.27.7"
+    testImplementation "org.junit.jupiter:junit-jupiter-api"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 dependencyManagement {
     imports {
