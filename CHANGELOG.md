@@ -10,6 +10,6 @@ Release notes per version, newest first. Both modules (`zsm-core` and `zsm-sprin
 - `zsm-spring-events` is built against Spring Boot 4.2.0 (Spring Framework 7.1.0).
 
 ### Intern
-- The build uses Gradle 8.14.8.
+- The build uses Gradle 9.9.3, with the JUnit platform launcher declared explicitly as Gradle 9 requires.
 - The published POMs point to the public GitHub repository instead of a placeholder.
 - The project is now open source on GitHub, with a build workflow and contributing and security documents.
