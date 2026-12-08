@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id "net.thebugmc.gradle.sonatype-central-portal-publisher" version "1.2.4"
-    id "org.springframework.boot" version "4.0.1"  apply false
+    id "org.springframework.boot" version "4.2.0"  apply false
     id 'jacoco'
     id "org.barfuin.gradle.jacocolog" version "4.0.1"
 }
