@@ -10,10 +10,10 @@ A lightweight, framework-independent Java state machine library. No annotations,
 
 **Gradle**
 ```groovy
-implementation 'nl.zivait.zsm:zsm-core:0.1.0'
+implementation 'nl.zivait.zsm:zsm-core:0.1.1'
 
 // Optional Spring event integration
-implementation 'nl.zivait.zsm:zsm-spring-events:0.1.0'
+implementation 'nl.zivait.zsm:zsm-spring-events:0.1.1'
 ```
 
 **Maven**
@@ -21,14 +21,14 @@ implementation 'nl.zivait.zsm:zsm-spring-events:0.1.0'
 <dependency>
     <groupId>nl.zivait.zsm</groupId>
     <artifactId>zsm-core</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 
 <!-- Optional Spring event integration -->
 <dependency>
     <groupId>nl.zivait.zsm</groupId>
     <artifactId>zsm-spring-events</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 

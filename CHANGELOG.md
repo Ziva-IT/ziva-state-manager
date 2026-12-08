@@ -4,8 +4,8 @@ Release notes per version, newest first. Both modules (`zsm-core` and `zsm-sprin
 
 ## Unreleased
 
-### Spring events
-- `zsm-spring-events` is built against Spring Boot 4.
+## 0.1.1 — 2026-12-08
 
 ### Intern
-- The published POMs point to the public GitHub repository.
+- The published POMs point to the public GitHub repository instead of a placeholder.
+- The project is now open source on GitHub, with a build workflow and contributing and security documents.
